@@ -1,102 +1,121 @@
-<h1 align="center">Hadith API</h1>
+# SA Tools Hadith API
 
-<p align="center">
-  <img width="460" height="300" src="https://github.com/fawazahmed0/hadith-api/raw/1/hadith.jpg">
-</p>
+A free Hadith API by **SA Tools** ([satools.xyz](https://satools.xyz)), served straight from this repository through public CDNs. No API key, no sign-up — just GET the JSON.
 
+- **10 books**, **74 editions**, **9 languages** (Arabic, Bengali, English, French, Indonesian, Russian, Tamil, Turkish, Urdu)
+- Bengali editions for 8 books
+- Every endpoint is available as `.json` and minified `.min.json`
 
+**Live demo:** [হাদিসের আলো](https://shuvo.taste-of-bangladesh.cv/) — a Bengali Hadith and Quran site powered by this API.
 
+## Base URLs
 
-**In the name of God, who has guided me to do this work**
+Primary (jsDelivr):
 
+```
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/{endpoint}
+```
 
-**Features:**
-- Free & Blazing Fast response
-- No Rate limits
-- Multiple Languages
-- Multiple Grades
+Fallback mirrors — same paths, use them if the primary fails:
 
+```
+https://cdn.statically.io/gh/fbimposter33-hue/shuvo-api-hadith/1/{endpoint}
+https://raw.githubusercontent.com/fbimposter33-hue/shuvo-api-hadith/1/{endpoint}
+```
 
-**URL Structure:**
+> Always include a fallback in your code: if one CDN is down or a file is too large for it, retry the same path on the next mirror, and try `.json` if `.min.json` fails (or the other way round).
 
-`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@{apiVersion}/{endpoint}`
+## Endpoints
 
-**Formats:**
+### List editions
 
-The Endpoints Supports HTTP GET Method and returns the data in  two formats:
+All books and editions, with links:
 
-`/{endpoint}.json`
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions.json
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions.min.json
 
-`/{endpoint}.min.json`
+Bengali editions only:
 
-The above formats also work for fallback i.e if `.min.json` link fails, you can use `.json` link and vice versa
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions-bn.json
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions-bn.min.json
 
-**Warning:** You should include fallback mechanism in your code, [to avoid issues](https://github.com/fawazahmed0/hadith-api/issues/3)
+Per-book summary (languages and editions per book):
 
-**Endpoints:**
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/books.json
 
-- `/editions`<br>
-> Lists all the available editions in prettified json format:<br>
- [https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.json") <br>
+### One edition (whole book)
 
-> Get a minified version of it:<br>
-[https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.min.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.min.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.min.json")
+```
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/{edition}.json
+```
 
-- `/editions/{editionName}`<br>
-> Get the whole hadith/hadith translation:<br>
-[https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.json") <br>
+Example — Sahih al-Bukhari in Bengali:
 
-- `/editions/{editionName}/{HadithNo}` <br>
-> Get the 1035th Hadith:<br>
-[https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/1035.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/1035.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/1035.json")
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-bukhari.json
 
-> Get the 1035th Hadith in minified format:<br>
-[https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/1035.min.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/1035.min.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/1035.min.json")
+### One hadith
 
-- `/editions/{editionName}/sections/{sectionNo}` <br>
-> Get Section 7:<br>
-[https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/sections/7.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/sections/7.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud/sections/7.json")
+```
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/{edition}/{hadithNo}.json
+```
 
+Example — hadith 1 of Sahih al-Bukhari in Bengali:
 
-- `/info` <br>
-> Get all the details about hadith book, such as hadith grades, books reference etc <br>
-[https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/info.json](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/info.json "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/info.json")<br>
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-bukhari/1.json
 
-### Contribution:
-Without your contribution, this work won't survive, whenever you find any issue, please let me [Know](https://github.com/fawazahmed0/hadith-api/issues/new "Know"), so that I can also fix it and people can benefit from it, incase of any question, issue or problems etc<br> you can let me [Know](https://github.com/fawazahmed0/hadith-api/issues/new "Know")
+### One section (chapter)
 
-- Please help by adding new translations to this repo, you can share me the translation [here](https://github.com/fawazahmed0/hadith-api/issues/new "here")
+```
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/{edition}/sections/{sectionNo}.json
+```
 
-or
-- Read [Contribute](https://github.com/fawazahmed0/hadith-api/blob/1/CONTRIBUTING.md "Contribute") to add/update the translation directly to this repo
+Example — section 1 of Sahih al-Bukhari in Bengali:
 
+https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-bukhari/sections/1.json
 
-### Download: [Here](https://github.com/fawazahmed0/hadith-api/blob/1/download.md)
+### Book info
 
-### Any Issues: [Raise here](https://github.com/fawazahmed0/hadith-api/issues/new "Raise here")
+Metadata for all books (sections, hadith ranges, grades and references):
 
-### Demos:
-Community Projects using Hadith API:
-- [Hadiths](https://fawazahmed0.github.io/hadiths)
-- [Quran Hadith Search Engine](https://fawazahmed0.github.io/quran-hadith-search/)
-- [Al Hadith App](https://github.com/IsmailHosenIsmailJames/al_hadith)
-- [Hadiths SQLite Data](https://github.com/IsmailHosenIsmailJames/compressed_hadith_sqlite)
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/info.json
+- https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/info.min.json
 
-### Other Similar Projects:
-- [Quran-api](https://github.com/fawazahmed0/quran-api)
+## বাংলা সংস্করণসমূহ
 
+বাংলা অনুবাদ পাওয়া যায় এই ৮টি গ্রন্থে:
 
-### Share:
-Please share this with your friends and Star this repo by clicking on [:star: button](#) above [:arrow_upper_right:](#)
+| গ্রন্থ | Edition | লিংক |
+|---|---|---|
+| Sahih al-Bukhari | `ben-bukhari` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-bukhari.json |
+| Sahih Muslim | `ben-muslim` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-muslim.json |
+| Sunan Abu Dawud | `ben-abudawud` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-abudawud.json |
+| Jami At Tirmidhi | `ben-tirmidhi` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-tirmidhi.json |
+| Sunan an Nasai | `ben-nasai` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-nasai.json |
+| Sunan Ibn Majah | `ben-ibnmajah` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-ibnmajah.json |
+| Muwatta Malik | `ben-malik` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-malik.json |
+| Forty Hadith of an-Nawawi | `ben-nawawi` | https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions/ben-nawawi.json |
 
-### References:
-All the open source projects and dawah/Islamic organizations
+শুধু বাংলা সংস্করণের তালিকা পেতে: https://cdn.jsdelivr.net/gh/fbimposter33-hue/shuvo-api-hadith@1/editions-bn.min.json
 
-Please see [References](https://github.com/fawazahmed0/hadith-api/blob/1/References.md "References")
+## Books
 
+| Book id | Name |
+|---|---|
+| `bukhari` | Sahih al-Bukhari |
+| `muslim` | Sahih Muslim |
+| `abudawud` | Sunan Abu Dawud |
+| `tirmidhi` | Jami At Tirmidhi |
+| `nasai` | Sunan an Nasai |
+| `ibnmajah` | Sunan Ibn Majah |
+| `malik` | Muwatta Malik |
+| `nawawi` | Forty Hadith of an-Nawawi |
+| `qudsi` | Forty Hadith Qudsi |
+| `dehlawi` | Forty Hadith of Shah Waliullah Dehlawi |
 
-<br>
-<br>
-<br>
+Edition names follow `{language}-{book}`, e.g. `ara-bukhari` (Arabic), `ben-bukhari` (Bengali), `eng-bukhari` (English). The full list with every language is in `editions.json`; `books.json` summarises which languages each book has.
 
-[:pencil2:*Improve this page*](https://github.com/fawazahmed0/hadith-api/edit/1/README.md)
+## Credit and licence
+
+This repository is a fork of [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) by Fawaz Ahmed, who collected and structured the data. All credit for the original work goes to him. The data is released under [The Unlicense](LICENSE), so it is free to use.
+
+Maintained for SA Tools by Shuvo Ahmed — [satools.xyz](https://satools.xyz) · Live site: [হাদিসের আলো](https://shuvo.taste-of-bangladesh.cv/)
